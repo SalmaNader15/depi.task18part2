@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <div class="d-flex justify-content-center align-items-center my-5">
+        <div class="row row-cols-lg-4 row-cols-m-2 row-cols-1 col-11 div gap-3 justify-content-center "></div>
+    </div>
+    
+</body>
+<script>
+    div=document.querySelector(".div")
+    
+    fetch("https://fakestoreapi.com/products")
+    .then(res=>res.json())
+    .then(data=>
+        data.forEach(el => {
+        div.innerHTML+=`
+        <div class="card gap-3 pb-0" style="width: 18rem;">
+  <img src="${el.image}" class="card-img-top h-25 mt-2" alt="...">
+  <div class="card-body ">
+    <h3>${el.id}</h3>
+    <h5 class="card-title my-3">${el.title}</h5>
+    <h3>${el.price}</h3>
+    <p class="card-text">${el.description}</p>
+    <h3 class="pb-0">${el.category}</h3>
+    <p>Rating: ${el.rating.rate} , ${el.rating.count}</p>
+
+  </div>
+</div>
+`
+    })
+    )
+    .catch(err=>console.error(err))
+
+
+    
+
+</script>
+</html>
